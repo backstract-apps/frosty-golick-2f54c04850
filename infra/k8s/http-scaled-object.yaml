@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: frosty-golick-2f54c04850-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-215688-coll-36684340552740b8b98a002cb6916779/ # e.g. /infallible-naveen-... frosty-golick-2f54c04850/
+  scaleTargetRef:
+    name: frosty-golick-2f54c04850-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: frosty-golick-2f54c04850-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
